@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+    --stone: #f4f2ee;
+    --surface: #ffffff;
+    --ink: #171717;
+    --muted: #5c5955;
+    --line: rgba(23, 23, 23, 0.1);
+    --olive: #98a227;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--stone);
+        color: var(--ink);
+        font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+}
+
+.site-wrap {
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: 1rem;
+}
+
+.hero-frame {
+    position: relative;
+    min-height: 540px;
+    border-radius: 1.75rem;
+    overflow: hidden;
+    background: #1c1d1a;
+}
+
+.hero-scrim {
+    background: linear-gradient(
+        90deg,
+        rgba(18, 19, 17, 0.82) 0%,
+        rgba(18, 19, 17, 0.45) 55%,
+        rgba(18, 19, 17, 0.18) 100%
+    );
+}
+
+.help-grid,
+.listings-grid,
+.reviews-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+}
+
+.listing-card img {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.listing-card:hover img {
+    transform: scale(1.04);
+}
+
+@media (min-width: 640px) {
+    .site-wrap {
+        padding-inline: 1.5rem;
+    }
+
+    .listings-grid,
+    .reviews-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .site-wrap {
+        max-width: 82rem;
+        padding-inline: 2rem;
+    }
+
+    .hero-frame {
+        min-height: 610px;
+    }
+
+    .help-grid {
+        grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+        gap: 2.5rem;
+        align-items: start;
+    }
+
+    .listings-grid,
+    .reviews-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+}
